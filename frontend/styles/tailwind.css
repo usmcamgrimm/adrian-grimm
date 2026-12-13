@@ -1,0 +1,5 @@
+@import 'tailwindcss' source(none);
+@source '../';
+@source '../../config';
+@source '../../plugins';
+@source '../../src';

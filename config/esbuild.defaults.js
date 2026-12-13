@@ -227,7 +227,7 @@ const bridgetownPreset = (bridgetownConfig) => ({
         return
       }
 
-      const manifest = {}
+      const manifest = { "styles/tailwind.css":"tailwind.css" }
       const entrypoints = []
 
       // Clean up entrypoint naming

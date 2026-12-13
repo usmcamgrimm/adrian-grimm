@@ -27,6 +27,7 @@ end
 namespace :frontend do
   desc "Build the frontend with esbuild for deployment"
   task :build do
+    sh "bin/tailwindcss"
     sh "npm run esbuild"
   end
 
@@ -47,3 +48,10 @@ end
 #     say_status :rake, "I'm a Rake tast =) #{site.config.url}"
 #   end
 # end
+Rake::Task['frontend:watcher'].enhance do
+  Bridgetown::Utils::Aux.run_process(
+    'Tailwind',
+    :blue,
+    'bin/tailwindcss --watch'
+  )
+end
